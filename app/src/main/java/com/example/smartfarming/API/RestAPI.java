@@ -1,7 +1,9 @@
 package com.example.smartfarming.API;
 
 import com.example.smartfarming.Model.s.ApiResponse;
+import com.example.smartfarming.Model.s.Gmail;
 import com.example.smartfarming.Model.s.SendOtpRequest;
+import com.example.smartfarming.Model.s.StatusUserCheck;
 import com.example.smartfarming.Model.s.User;
 import com.example.smartfarming.Model.s.VerifyOtpRequest;
 
@@ -30,6 +32,11 @@ public interface RestAPI {
     @POST("api/verify-otp-reset-password")
     Call<ApiResponse> verifyOtpAndResetPassword(@Body VerifyOtpRequest request);
 
+    @POST("api/send-warning-gmail")
+    Call<ApiResponse> sendWarningMail(@Body Gmail request);
+
+    @POST("checkRole")
+    Call<ApiResponse> checkRoleThreshold(@Body StatusUserCheck request);
     @GET("health")
     Call<ApiResponse> healthCheck();
 }

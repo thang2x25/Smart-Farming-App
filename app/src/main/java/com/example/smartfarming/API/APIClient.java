@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 import okhttp3.OkHttpClient;
 
 public class APIClient {
-    private static final String URL = "https://smartfarming-48o4.onrender.com/";
+    private static final String URL = "https://nodejsv1-1.onrender.com";
 
     private static RestAPI apiService;
     public static RestAPI getApiService(){

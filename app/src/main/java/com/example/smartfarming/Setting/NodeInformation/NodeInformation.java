@@ -10,11 +10,13 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ListView;
-import com.example.smartfarming.Model.s.Node;
+
+import com.example.smartfarming.Model.s.NodeActuator;
+import com.example.smartfarming.Model.s.NodeRoot;
+import com.example.smartfarming.Model.s.NodeSensor;
 import com.example.smartfarming.R;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -22,119 +24,158 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class NodeInformation extends Fragment {
 
     DatabaseReference myRef;
     ValueEventListener valueEventListener;
     CustomNodeInformation adapter;
-    List<Node> nodeList = new ArrayList<>();
-    List<String> usernameList = new ArrayList<>();
+    List<NodeSensor> nodeList = new ArrayList<>();
+    List<NodeActuator> nodeActuatorList = new ArrayList<>();
+    List<NodeRoot> nodeRoot = new ArrayList<>();
+    List<Object> tempAllNodes = new ArrayList<>();
+    List<Object> listAllNodes = new ArrayList<>();
+    List<Long> idList = new ArrayList<>();
     ListView lvNodeInformation;
     AutoCompleteTextView autoCompleteSearch;
-    ArrayAdapter<String> searchName;
+    ArrayAdapter<Long> searchId;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_node_information, container, false);
         lvNodeInformation = view.findViewById(R.id.listViewNodeInformation);
-        Toolbar toolbar = view.findViewById(R.id.toolbar);
         autoCompleteSearch = view.findViewById(R.id.autoCompleteSearch);
-
-        AppCompatActivity activity = (AppCompatActivity) getActivity();
-        if (activity != null) {
-            activity.setSupportActionBar(toolbar);
-        }
-
         if (myRef != null && valueEventListener != null) {
             myRef.removeEventListener(valueEventListener);
         }
 
-        myRef = FirebaseDatabase.getInstance().getReference("system").child("nodes").child("nodes");
+        myRef = FirebaseDatabase.getInstance().getReference("nodes");
         valueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 nodeList.clear();
-                usernameList.clear();
+                nodeActuatorList.clear();
+                nodeRoot.clear();
+                idList.clear();
 
                 for (DataSnapshot nodeSnapshot : snapshot.getChildren()) {
                     String nodeName = nodeSnapshot.getKey();
                     Long id = nodeSnapshot.child("id").getValue(Long.class);
-                    Long statusNode = nodeSnapshot.child("stnode").getValue(Long.class);
 
-                    DataSnapshot stsensorSnapshot = nodeSnapshot.child("stsensor");
-                    Long statusTemp = stsensorSnapshot.child("tmp").getValue(Long.class);
-                    Long statusHum = stsensorSnapshot.child("hum").getValue(Long.class);
-                    Long statusSoil = stsensorSnapshot.child("som").getValue(Long.class);
-                    Long statusLight = stsensorSnapshot.child("lux").getValue(Long.class);
+                    if(nodeName != null && nodeName.startsWith("ACTUATOR")){
+                        if (id != null) {
+                            Long stnode = nodeSnapshot.child("stnode").getValue(Long.class);
 
-                    if (nodeName != null && id != null) {
-                        Node node = new Node(nodeName, id, statusNode, statusTemp, statusHum, statusSoil, statusLight);
-                        nodeList.add(node);
-                        usernameList.add(nodeName);
+                            Map<String, Long> pumps = new HashMap<>();
+                            for (DataSnapshot pumpSnapshot : nodeSnapshot.getChildren()) {
+                                String key = pumpSnapshot.getKey();
+                                if (key != null && key.startsWith("stpump")) {
+                                    Long value = pumpSnapshot.getValue(Long.class);
+                                    String pumpName = key.replace("st", "");
+                                    pumps.put(pumpName, value);
+                                }
+                            }
+
+                            NodeActuator node = new NodeActuator();
+                            node.nodeName = nodeName;
+                            node.id = id;
+                            node.stnode = stnode;
+                            node.pumps = pumps;
+
+                            nodeActuatorList.add(node);
+                            idList.add(id);
+                        }
+                    }
+                    else if (nodeName != null && nodeName.startsWith("SENSOR")) {
+                        Long statusNode = nodeSnapshot.child("stnode").getValue(Long.class);
+                        Long enable = nodeSnapshot.child("enable").getValue(Long.class);
+                        DataSnapshot stsensorSnapshot = nodeSnapshot.child("stsensor");
+                        Long statusTemp = stsensorSnapshot.child("tmp").getValue(Long.class);
+                        Long statusHum = stsensorSnapshot.child("hum").getValue(Long.class);
+                        Long statusSoil = stsensorSnapshot.child("som").getValue(Long.class);
+                        Long statusLight = stsensorSnapshot.child("lux").getValue(Long.class);
+
+                        if (nodeName != null && id != null) {
+                            NodeSensor node = new NodeSensor(nodeName, id, statusNode, statusTemp, statusHum, statusSoil, statusLight, enable);
+                            nodeList.add(node);
+                            idList.add(id);
+                        }
+                    }
+                    else{
+                        if(nodeActuatorList != null && id != null){
+                            NodeRoot node = new NodeRoot(nodeName, id);
+                            nodeRoot.add(node);
+                            idList.add(id);
+                        }
                     }
                 }
+                tempAllNodes.clear();
+                tempAllNodes.addAll(nodeList);
+                tempAllNodes.addAll(nodeActuatorList);
+                tempAllNodes.addAll(nodeRoot);
+                listAllNodes.clear();
+                listAllNodes.addAll(tempAllNodes);
                 
                 if (adapter == null) {
-                    adapter = new CustomNodeInformation(requireContext(), R.layout.custom_listview_node_information, nodeList);
+                    adapter = new CustomNodeInformation(requireContext(), R.layout.custom_listview_node_information, listAllNodes);
                     lvNodeInformation.setAdapter(adapter);
                 } else {
                     adapter.notifyDataSetChanged();
                 }
 
-                if (searchName == null) {
-                    searchName = new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, usernameList);
-                    autoCompleteSearch.setAdapter(searchName);
+                if (searchId == null) {
+                    searchId = new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, idList);
+                    autoCompleteSearch.setAdapter(searchId);
                 } else {
-                    searchName.notifyDataSetChanged();
+                    searchId.notifyDataSetChanged();
                 }
-
-                autoCompleteSearch.setOnItemClickListener((parent, v, position, id) -> {
-                    String selectedName = (String) parent.getItemAtPosition(position);
-                    List<Node> filteredList = new ArrayList<>();
-                    for (Node node : nodeList) {
-                        if (node.getNodeName().equalsIgnoreCase(selectedName)) {
-                            filteredList.add(node);
-                        }
-                    }
-                    adapter = new CustomNodeInformation(requireContext(), R.layout.custom_listview_node_information, filteredList);
-                    lvNodeInformation.setAdapter(adapter);
-                });
 
                 autoCompleteSearch.addTextChangedListener(new TextWatcher() {
                     @Override
-                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-                    @Override
                     public void onTextChanged(CharSequence s, int start, int before, int count) {
-                        String searchText = s.toString().trim().toLowerCase();
-                        List<Node> filteredList = new ArrayList<>();
 
-                        if (searchText.isEmpty()) {
-                            filteredList.addAll(nodeList);
+                        String search = s.toString().trim();
+                        List<Object> filteredList = new ArrayList<>();
+
+                        if (search.isEmpty()) {
+                            filteredList.addAll(tempAllNodes);
                         } else {
-                            for (Node node : nodeList) {
-                                if (node.getNodeName().toLowerCase().contains(searchText)) {
-                                    filteredList.add(node);
+                            try {
+                                Long inputId = Long.parseLong(search);
+
+                                for (Object obj : listAllNodes) {
+                                    Long id = null;
+
+                                    if (obj instanceof NodeSensor) {
+                                        id = ((NodeSensor) obj).getId();
+                                    } else if (obj instanceof NodeActuator) {
+                                        id = ((NodeActuator) obj).getId();
+                                    } else if (obj instanceof NodeRoot) {
+                                        id = ((NodeRoot) obj).getId();
+                                    }
+
+                                    if (id != null && id.toString().startsWith(search)) {
+                                        //id.toString().contains(search) Dùng khi muốn tìm kiếm node có số cần tìm
+                                        filteredList.add(obj);
+                                    }
                                 }
+
+                            } catch (NumberFormatException e) {
                             }
                         }
-
-                        adapter = new CustomNodeInformation(requireContext(), R.layout.custom_listview_node_information, filteredList);
-                        lvNodeInformation.setAdapter(adapter);
+                        adapter.updateData(filteredList);
                     }
-
-                    @Override
-                    public void afterTextChanged(Editable s) {}
+                    @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                    @Override public void afterTextChanged(Editable s) {}
                 });
             }
-
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         };
         myRef.addValueEventListener(valueEventListener);
-
         return view;
     }
 }

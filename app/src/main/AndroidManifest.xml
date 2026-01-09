@@ -2,19 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
+        android:name=".WarningThreshold.MyApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/avatar"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/avatar_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartFarming"
         tools:targetApi="31"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".LoginSignUp.LoginActivity"
+            android:name=".Authentication.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,28 +25,27 @@
         </activity>
 
         <activity
-            android:name=".ActivityNode"
+            android:name=".MainDashboard.ActivityNode"
             android:exported="false" />
         <activity
-            android:name=".LoginSignUp.SignUpActivity"
+            android:name=".Authentication.SignUpActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".MainDashboard.MainActivity"
             android:exported="false" />
         <activity
-            android:name=".StatusAnalyst.StatusActivity"
+            android:name=".Chart.StatusActivity"
             android:exported="false" />
         <activity android:name=".Setting.SettingActivity"
             android:exported="false"/>
-        <activity android:name=".LoginSignUp.ForgotPassword"
+        <activity android:name=".Authentication.ForgotPassword"
             android:exported="false"/>
         <activity
-            android:name=".LoginSignUp.ResetPasswordActivity"
+            android:name=".Authentication.ResetPasswordActivity"
             android:launchMode="singleTask"
             android:exported="true">
-
         </activity>
-        <activity android:name=".LoginSignUp.UpdatedPassword"
+        <activity android:name=".Authentication.UpdatedPassword"
             android:exported="false"/>
     </application>
 

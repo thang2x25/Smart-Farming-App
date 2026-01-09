@@ -1,7 +1,6 @@
-package com.example.smartfarming.LoginSignUp;
+package com.example.smartfarming.Authentication;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
@@ -10,7 +9,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.smartfarming.API.APIClient;
@@ -30,9 +28,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
     private EditText editTexOTP, editTextPass, editTextConfirmPass;
     private Button buttonConfirmPassword;
     private TextView textViewResendOTP;
-
     private FirebaseAuth auth;
-
     private String mail;
     private RestAPI apiService;
     @Override
@@ -52,8 +48,6 @@ public class ResetPasswordActivity extends AppCompatActivity {
         btnConfirmPassword();
         resendOTP();
     }
-
-
 
     private void btnConfirmPassword(){
         buttonConfirmPassword.setOnClickListener(new View.OnClickListener() {

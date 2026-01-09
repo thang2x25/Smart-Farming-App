@@ -1,35 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/layoutUser"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/user_management_background"
     android:orientation="vertical"
+    android:background="@drawable/tomato"
     tools:context=".Setting.UserManagement.UserMangement">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <FrameLayout
+        android:id="@+id/contentContainer"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:title="Smart Farming"
-        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.Material3.Light" />
+        android:layout_height="match_parent">
 
-    <AutoCompleteTextView
-        android:id="@+id/autoCompleteSearch"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:hint="Tìm kiếm User theo tên"
-        android:padding="10dp"
-        android:background="@android:drawable/editbox_background"
-        android:textSize="16sp"
-        android:layout_marginBottom="12dp"/>
-    <ListView
-        android:id="@+id/listviewUserManagement"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        <LinearLayout
+            android:id="@+id/adminContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <AutoCompleteTextView
+                android:id="@+id/autoCompleteSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="12dp"
+                android:hint="Tìm kiếm User theo tên"
+                android:padding="10dp"
+                android:background="@android:drawable/editbox_background"
+                android:textSize="16sp" />
+
+            <ListView
+                android:id="@+id/listviewUserManagement"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/noPermissionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:padding="32dp">
+
+            <TextView
+                android:id="@+id/txtNoPermission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bạn không có quyền truy cập\n\nChức năng này chỉ dành cho quản trị viên.\nVui lòng liên hệ quản trị hệ thống."
+                android:textSize="20sp"
+                android:textColor="@android:color/darker_gray"
+                android:gravity="center" />
+        </LinearLayout>
+
+    </FrameLayout>
+
 </LinearLayout>

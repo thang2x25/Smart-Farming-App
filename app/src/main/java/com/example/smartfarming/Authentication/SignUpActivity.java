@@ -1,4 +1,4 @@
-package com.example.smartfarming.LoginSignUp;
+package com.example.smartfarming.Authentication;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.smartfarming.Model.s.User;
 import com.example.smartfarming.R;
@@ -38,6 +39,7 @@ public class SignUpActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.activity_sign_up);
         auth = FirebaseAuth.getInstance();
         signUpUsername = findViewById(R.id.signUpUsername);
@@ -72,10 +74,10 @@ public class SignUpActivity extends AppCompatActivity {
                 else if(username.isEmpty()){
                     Toast.makeText(SignUpActivity.this, "Bạn chưa nhập tên của bạn", Toast.LENGTH_SHORT).show();
                 }
-                else if(!mail.endsWith("@gmail.com")){
-                    Toast.makeText(SignUpActivity.this, "Bạn chưa nhập đúng định dạng Mail, hãy nhập lại!", Toast.LENGTH_LONG).show();
-                    return;
-                }
+//                else if(!mail.endsWith("@gmail.com")){
+//                    Toast.makeText(SignUpActivity.this, "Bạn chưa nhập đúng định dạng GMail, hãy nhập lại!", Toast.LENGTH_LONG).show();
+//                    return;
+//                }
                 else{
                     auth.createUserWithEmailAndPassword(mail, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
@@ -118,7 +120,7 @@ public class SignUpActivity extends AppCompatActivity {
                                     signUpMail.requestFocus();
                                 }
                                 catch (FirebaseAuthInvalidCredentialsException e){
-                                    signUpMail.setError("Email is invalid or already in use");
+                                    signUpMail.setError("Thông tin xác thực không đúng, hãy kiểm tra lại!");
                                     signUpMail.requestFocus();
                                 }
                                 catch (Exception e) {

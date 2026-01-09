@@ -54,16 +54,36 @@
                         android:textSize="14sp"
                         android:textColor="#757575"/>
                 </LinearLayout>
-                <TextView
-                    android:id="@+id/textViewStatusNode"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Active"
-                    android:textSize="16sp"
-                    android:paddingStart="10dp"
-                    android:textColor="@color/black"
-                    android:drawableLeft="@drawable/status_active"
-                    android:drawablePadding="8dp"/>
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:id="@+id/textViewStatusNode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Active"
+                        android:textSize="16sp"
+                        android:paddingStart="10dp"
+                        android:textColor="@color/black"
+                        android:drawableLeft="@drawable/status_active"
+                        android:drawablePadding="8dp"/>
+
+                    <TextView
+                        android:id="@+id/textViewEnable"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Enable"
+                        android:textSize="16sp"
+                        android:paddingStart="10dp"
+                        android:textColor="@color/black"
+                        android:drawableLeft="@drawable/status_active"
+                        android:drawablePadding="8dp"/>
+                </LinearLayout>
+
             </LinearLayout>
 
             <View
@@ -76,6 +96,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:id="@+id/textViewSensorStatus"
                 android:text="Sensors Status"
                 android:textSize="14sp"
                 android:textStyle="bold"

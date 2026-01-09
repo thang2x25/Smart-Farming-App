@@ -1,17 +1,14 @@
-package com.example.smartfarming.LoginSignUp;
+package com.example.smartfarming.Authentication;
 
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import android.util.Log;
 import android.util.Patterns;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -22,15 +19,8 @@ import com.example.smartfarming.API.RestAPI;
 import com.example.smartfarming.Model.s.ApiResponse;
 import com.example.smartfarming.Model.s.SendOtpRequest;
 import com.example.smartfarming.R;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.ActionCodeSettings;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.ValueEventListener;
 import com.google.gson.Gson;
-
-import java.util.regex.Pattern;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -46,6 +36,7 @@ public class ForgotPassword extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.fragment_forgot_password);
         auth = FirebaseAuth.getInstance();
         textViewReturnLogin = (TextView) findViewById(R.id.textViewReturnLogin);
@@ -104,13 +95,11 @@ public class ForgotPassword extends AppCompatActivity {
                         Toast.makeText(ForgotPassword.this, "Lỗi kết nối: " + t.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
-                Log.d("API", "Đang gửi request healthCheck()...");
                 APIClient.getApiService().healthCheck().enqueue(new Callback<ApiResponse>() {
                     @Override
                     public void onResponse(Call<ApiResponse> call, Response<ApiResponse> response) {
                         Log.d("API", "Phản hồi: " + response.code());
                     }
-
                     @Override
                     public void onFailure(Call<ApiResponse> call, Throwable t) {
                         Log.e("API", "Lỗi: " + t.getMessage(), t);

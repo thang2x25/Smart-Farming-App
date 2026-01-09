@@ -1,282 +1,198 @@
-<androidx.constraintlayout.widget.ConstraintLayout
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/frameLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/user_management_background"
-    tools:context=".Setting.AutoActuators">
+    android:background="@drawable/tomato"
+    tools:context=".Setting.ControlActuators.ControlActuators">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="0dp"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:title="Smart Farming"
-        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.Material3.Light"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    <ListView
+        android:id="@+id/listViewNodeActuators"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollViewThreshold"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="10dp"
+        android:fillViewport="true"
+        android:elevation="8dp"
+        android:visibility="gone"
+        android:paddingBottom="80dp">
 
     <LinearLayout
-        android:id="@+id/layoutSpinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="" />
-
-        <Spinner
-            android:id="@+id/spinnerNodes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardWatering"
-        android:layout_width="320dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:cardCornerRadius="30dp"
-        app:layout_constraintTop_toBottomOf="@id/layoutSpinner"
-        app:layout_constraintBottom_toTopOf="@id/cardLighting"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:paddingTop="10dp"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:text="Điều khiển bơm"/>
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/swWatering"
-                android:layout_marginStart="5dp"
-                android:layout_centerVertical="true"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:text="Off"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textViewDisplayTemp"
-                android:layout_below="@+id/swWatering"
-                android:layout_marginStart="5dp"
-                android:paddingTop="25dp"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:text="Nhiệt độ:"/>
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="90dp"
-                android:id="@+id/imgWatering"
-                android:src="@drawable/watering_off"
-                android:scaleType="centerInside"
-                android:layout_toEndOf="@+id/swWatering"
-                android:layout_marginStart="40dp" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textViewStatusWatering"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:text="Bơm đang tắt"
-                android:layout_marginStart="45dp"
-                android:layout_toEndOf="@+id/textViewDisplayTemp"
-                android:layout_below="@+id/imgWatering"
-                android:layout_alignLeft="@+id/imgWatering" />
-
-        </RelativeLayout>
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardLighting"
-        android:layout_width="320dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:cardCornerRadius="30dp"
-        app:layout_constraintTop_toBottomOf="@id/cardWatering"
-        app:layout_constraintBottom_toTopOf="@id/cardBottom"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/relativeLayout">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:paddingTop="10dp"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:text="Điều khiển đèn"/>
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/swLighting"
-                android:layout_marginStart="5dp"
-                android:layout_centerVertical="true"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:text="Off"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textViewDisplayLight"
-                android:layout_below="@+id/swLighting"
-                android:paddingTop="25dp"
-                android:layout_marginStart="5dp"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:text="Ánh sáng:"/>
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="90dp"
-                android:id="@+id/imgLighting"
-                android:src="@drawable/light_off"
-                android:scaleType="centerInside"
-                android:layout_toEndOf="@+id/swLighting"
-                android:layout_marginStart="40dp"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textViewStatusLighting"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:text="Đèn đang tắt"
-                android:layout_toEndOf="@+id/textViewDisplayLight"
-                android:layout_below="@+id/imgLighting"
-                android:layout_marginStart="45dp"
-                android:layout_alignLeft="@+id/imgLighting" />
-
-        </RelativeLayout>
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardBottom"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="15dp"
-        app:cardCornerRadius="30dp"
-        app:layout_constraintTop_toBottomOf="@id/cardLighting"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <LinearLayout
+            android:id="@+id/layoutThreshold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_margin="10dp" >
+            android:padding="12dp"
+            android:background="@android:color/white">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="Điều chỉnh ngưỡng giá trị của các cảm biến"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:text="Hệ thống tưới nước sẽ hoạt động ở khoảng:"/>
+                android:textColor="@color/black"
+                android:layout_marginBottom="16dp"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:text="Độ ẩm đất(%): "/>
-                <TextView
+                    android:textColor="@color/black"
+                    android:text="Nhiệt độ(°C)"
+                    android:textStyle="bold"/>
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/sliderTemp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    android:stepSize="1"
+                    app:values="@array/initial_slider_temp_values"/>
+
+                <Button
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/tvWateringMoist"
-                    android:textSize="16sp"
-                    android:text=""/>
+                    android:id="@+id/buttonSaveTemp"
+                    android:text="Lưu"
+                    android:layout_gravity="center_horizontal"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_teal"
+                    android:layout_marginVertical="12dp"/>
             </LinearLayout>
-
-            <com.google.android.material.slider.RangeSlider
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/sliderWatering"
-                app:labelBehavior="floating"
-                app:values="@array/initial_slider_moist_values"
-                android:stepSize="1"
-                android:valueFrom="0"
-                android:valueTo="100"/>
-
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/buttonSaveWatering"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:layout_gravity="center_horizontal"
-                android:text="Lưu"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:text="Hệ thống đèn chiếu sẽ hoạt động ở khoảng:"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:text="Cường độ ánh sáng(%): "/>
-                <TextView
+                    android:textColor="@color/black"
+                    android:text="Độ ẩm không khí(%)"
+                    android:textStyle="bold"/>
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/sliderHum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    android:stepSize="1"/>
+
+                <Button
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/tvLightingLight"
-                    android:textSize="16sp"
-                    android:text=""/>
+                    android:id="@+id/buttonSaveHum"
+                    android:text="Lưu"
+                    android:layout_gravity="center_horizontal"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_teal"
+                    android:layout_marginVertical="12dp"/>
             </LinearLayout>
 
-            <com.google.android.material.slider.RangeSlider
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/sliderLighting"
-                app:labelBehavior="floating"
-                app:values="@array/initial_slider_lux_values"
-                android:stepSize="1"
-                android:valueFrom="0"
-                android:valueTo="100"/>
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
 
-            <Button
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:text="Độ ẩm đất(%)"
+                    android:textStyle="bold"/>
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/sliderSoil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    android:stepSize="1"/>
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/buttonSaveSoil"
+                    android:text="Lưu"
+                    android:layout_gravity="center_horizontal"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_teal"
+                    android:layout_marginVertical="12dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/buttonSaveLighting"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:layout_gravity="center_horizontal"
-                android:text="Lưu"/>
+                android:orientation="vertical"
+                android:paddingVertical="8dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:text="Cường độ ánh sáng(%)"
+                    android:textStyle="bold"/>
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/sliderLux"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    android:stepSize="1"/>
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/buttonSaveLux"
+                    android:text="Lưu"
+                    android:layout_gravity="center_horizontal"/>
+            </LinearLayout>
+
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabThreshold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="Cấu hình ngưỡng"
+        android:src="@drawable/slider_horizontal_svgrepo_com"
+        app:backgroundTint="#2E7D32"
+        app:tint="@android:color/white"
+        app:elevation="12dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="90dp"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

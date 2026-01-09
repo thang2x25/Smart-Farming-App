@@ -1,4 +1,4 @@
-package com.example.smartfarming.LoginSignUp;
+package com.example.smartfarming.Authentication;
 
 import android.content.Intent;
 import android.os.Bundle;

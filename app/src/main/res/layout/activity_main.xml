@@ -271,9 +271,7 @@
                         android:textColor="#999999"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
         </GridLayout>
-
     </LinearLayout>
 
 </ScrollView>

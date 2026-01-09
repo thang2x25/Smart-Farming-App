@@ -164,7 +164,6 @@ public class CustomUserManagement extends ArrayAdapter<User> {
                             if (response.isSuccessful()) {
                                 Toast.makeText(context, "Thay đổi quyền thành công", Toast.LENGTH_SHORT).show();
 
-                                // ✅ Cập nhật model
                                 for (User u : userList) {
                                     if (u.getMail().equals(mail)) {
                                         u.setIsAdmin(!u.getIsAdmin());
@@ -172,7 +171,6 @@ public class CustomUserManagement extends ArrayAdapter<User> {
                                     }
                                 }
 
-                                // ✅ Gọi lại getView() để ListView render lại
                                 notifyDataSetChanged();
                             } else {
                                 Toast.makeText(context, "Lỗi: " + response.code(), Toast.LENGTH_LONG).show();

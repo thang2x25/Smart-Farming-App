@@ -4,13 +4,10 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +16,6 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.smartfarming.Model.s.User;
@@ -36,8 +32,8 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class UserMangement extends Fragment {
+
     DatabaseReference myRef;
     ValueEventListener valueEventListener;
     CustomUserManagement adapter;
@@ -46,29 +42,27 @@ public class UserMangement extends Fragment {
     ListView lvUserManagement;
     AutoCompleteTextView autoCompleteSearch;
     ArrayAdapter<String> searchName;
+    LinearLayout adminContent, noPermissionLayout;
+
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
         View view = inflater.inflate(R.layout.fragment_user_mangement, container, false);
         lvUserManagement = view.findViewById(R.id.listviewUserManagement);
-        Toolbar toolbar = view.findViewById(R.id.toolbar);
-        autoCompleteSearch = (AutoCompleteTextView) view.findViewById(R.id.autoCompleteSearch);
+        autoCompleteSearch = view.findViewById(R.id.autoCompleteSearch);
+        adminContent = view.findViewById(R.id.adminContent);
+        noPermissionLayout = view.findViewById(R.id.noPermissionLayout);
+        adminContent.setVisibility(View.GONE);
+        noPermissionLayout.setVisibility(View.GONE);
 
-        lvUserManagement.setVisibility(View.GONE);
-        autoCompleteSearch.setVisibility(View.GONE);
-
-
-        AppCompatActivity activity = (AppCompatActivity) getActivity();
-        if (activity != null) {
-            activity.setSupportActionBar(toolbar);
-        }
-        if(myRef != null && valueEventListener != null) {
+        if (myRef != null && valueEventListener != null) {
             myRef.removeEventListener(valueEventListener);
         }
 
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if(currentUser == null) {
+        if (currentUser == null) {
             Toast.makeText(getContext(), "Lỗi: Không tìm thấy dữ liệu của người dùng", Toast.LENGTH_SHORT).show();
+            return view;
         }
 
         String uidUser = currentUser.getUid();
@@ -76,32 +70,24 @@ public class UserMangement extends Fragment {
         valueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if(!snapshot.exists()) return;
+                if (!snapshot.exists()) return;
                 Boolean isAdmin = snapshot.getValue(Boolean.class);
-                if(isAdmin != null && isAdmin){
-                    lvUserManagement.setVisibility(View.VISIBLE);
-                    autoCompleteSearch.setVisibility(View.VISIBLE);
+                if (isAdmin != null && isAdmin) {
+                    adminContent.setVisibility(View.VISIBLE);
+                    noPermissionLayout.setVisibility(View.GONE);
                     myRef = FirebaseDatabase.getInstance().getReference("authUsers");
                     adapter = new CustomUserManagement(requireContext(), R.layout.custom_listview_user_management, userList);
                     lvUserManagement.setAdapter(adapter);
-
                     usernameList.clear();
-
-                    searchName = new ArrayAdapter<>(
-                            requireContext(),
-                            android.R.layout.simple_dropdown_item_1line,
-                            usernameList
-                    );
+                    searchName = new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, usernameList);
                     autoCompleteSearch.setAdapter(searchName);
                     autoCompleteSearch.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                         @Override
                         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                            String selectUsername =(String) parent.getItemAtPosition(position);
-
-                            //Lọc tên
+                            String selectUsername = (String) parent.getItemAtPosition(position);
                             List<User> filteredName = new ArrayList<>();
-                            for(User user: userList){
-                                if(user.getUsername().equalsIgnoreCase(selectUsername)){
+                            for (User user : userList) {
+                                if (user.getUsername().equalsIgnoreCase(selectUsername)) {
                                     filteredName.add(user);
                                 }
                             }
@@ -109,11 +95,9 @@ public class UserMangement extends Fragment {
                             lvUserManagement.setAdapter(adapter);
                         }
                     });
-                    autoCompleteSearch.addTextChangedListener(new TextWatcher() {
-                        @Override
-                        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 
-                        }
+                    autoCompleteSearch.addTextChangedListener(new TextWatcher() {
+                        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
                         @Override
                         public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -121,10 +105,9 @@ public class UserMangement extends Fragment {
                             List<User> filteredList = new ArrayList<>();
 
                             if (searchText.isEmpty()) {
-                                // Nếu ô tìm trống, hiển thị toàn bộ user
                                 filteredList.addAll(userList);
-                            } else {
-                                // Lọc theo username (không phân biệt hoa thường)
+                            }
+                            else {
                                 for (User user : userList) {
                                     if (user.getUsername().toLowerCase().contains(searchText)) {
                                         filteredList.add(user);
@@ -132,15 +115,10 @@ public class UserMangement extends Fragment {
                                 }
                             }
 
-                            // Cập nhật lại adapter
                             adapter = new CustomUserManagement(requireContext(), R.layout.custom_listview_user_management, filteredList);
                             lvUserManagement.setAdapter(adapter);
                         }
-
-                        @Override
-                        public void afterTextChanged(Editable s) {
-
-                        }
+                        @Override public void afterTextChanged(Editable s) {}
                     });
 
                     FirebaseDatabase database = FirebaseDatabase.getInstance();
@@ -154,89 +132,33 @@ public class UserMangement extends Fragment {
                             Boolean status = snapshot.child("status").getValue(Boolean.class);
                             String joinedDate = snapshot.child("creationTime").getValue(String.class);
                             String lastLogin = snapshot.child("lastSignInTime").getValue(String.class);
-                            if (username == null || mail == null || role == null || status == null ||joinedDate == null || lastLogin == null) return;
-                            User conStructor = new User(username, mail, role, status, joinedDate, lastLogin);
-                            userList.add(conStructor);
-                            for(User user: userList){
-                                usernameList.add(user.getUsername());
+
+                            if (username == null || mail == null || role == null || status == null || joinedDate == null || lastLogin == null) {
+                                return;
                             }
+
+                            User user = new User(username, mail, role, status, joinedDate, lastLogin);
+                            userList.add(user);
+                            usernameList.add(username);
                             adapter.notifyDataSetChanged();
                         }
-
-                        @Override
-                        public void onChildChanged(@NonNull DataSnapshot snapshot, @Nullable String previousChildName) {
-                            String username = snapshot.child("username").getValue(String.class);
-                            String mail = snapshot.child("mail").getValue(String.class);
-                            Boolean role = snapshot.child("isAdmin").getValue(Boolean.class);
-                            Boolean status = snapshot.child("status").getValue(Boolean.class);
-                            String joinedDate = snapshot.child("creationTime").getValue(String.class);
-                            String lastLogin = snapshot.child("lastSignInTime").getValue(String.class);
-
-                            if (username == null || mail == null || role == null || status == null ||joinedDate == null || lastLogin == null) return;
-
-                            // Tìm user trong danh sách và cập nhật
-                            for (int i = 0; i < userList.size(); i++) {
-                                if (userList.get(i).getMail().equals(mail)) {
-                                    userList.set(i, new User(username, mail, role, status, joinedDate, lastLogin));
-                                    searchName.notifyDataSetChanged();
-                                    break;
-                                }
-                            }
-                        }
-
-                        @Override
-                        public void onChildRemoved(@NonNull DataSnapshot snapshot) {
-                            String mail = snapshot.child("mail").getValue(String.class);
-
-                            if (mail == null) return;
-
-                            // Tìm và xóa user khỏi danh sách
-                            for (int i = 0; i < userList.size(); i++) {
-                                if (userList.get(i).getMail().equals(mail)) {
-                                    userList.remove(i);
-                                    adapter.notifyDataSetChanged();
-                                    searchName.notifyDataSetChanged();
-                                    break;
-                                }
-                            }
-                        }
-
-                        @Override
-                        public void onChildMoved(@NonNull DataSnapshot snapshot, @Nullable String previousChildName) {
-
-                        }
-
-                        @Override
-                        public void onCancelled(@NonNull DatabaseError error) {
-
-                        }
+                        @Override public void onChildChanged(@NonNull DataSnapshot snapshot, @Nullable String previousChildName) {}
+                        @Override public void onChildRemoved(@NonNull DataSnapshot snapshot) {}
+                        @Override public void onChildMoved(@NonNull DataSnapshot snapshot, @Nullable String previousChildName) {}
+                        @Override public void onCancelled(@NonNull DatabaseError error) {}
                     });
+
                 }
-                else{
-                    lvUserManagement.setVisibility(View.GONE);
-                    autoCompleteSearch.setVisibility(View.GONE);
-                    LinearLayout linearLayout = view.findViewById(R.id.layoutUser);
-                    TextView textView = new TextView(requireContext());
-                    textView.setText("Bạn không có quyền truy cập vào mục này\n Hãy liên hệ với quản trị viên của bạn");
-                    textView.setTextSize(24);
-                    textView.setGravity(Gravity.CENTER);
-                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.MATCH_PARENT
-                    );
-                    params.gravity = Gravity.CENTER;
-                    textView.setLayoutParams(params);
-                    linearLayout.addView(textView);
+                else {
+                    adminContent.setVisibility(View.GONE);
+                    noPermissionLayout.setVisibility(View.VISIBLE);
                 }
             }
-
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
+            public void onCancelled(@NonNull DatabaseError error) {}
         };
-        myRef.addValueEventListener(valueEventListener);
 
+        myRef.addValueEventListener(valueEventListener);
         return view;
     }
 }

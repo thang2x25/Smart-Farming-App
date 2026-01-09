@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".StatusAnalyst.StatusActivity"
+    tools:context=".Chart.StatusActivity"
     android:background="@drawable/user_management_background">
 
     <androidx.appcompat.widget.Toolbar
@@ -46,7 +46,7 @@
         </LinearLayout>
 
         <com.github.mikephil.charting.charts.BarChart
-            android:id="@+id/LineChartDisplay"
+            android:id="@+id/barChartDisplay"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />

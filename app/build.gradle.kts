@@ -33,7 +33,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -45,12 +44,8 @@ dependencies {
     implementation(libs.material)
     implementation(libs.mpandroidchart)
     implementation(libs.simple.gauge.android)
-    // Import the BoM for the Firebase platform
     implementation(libs.firebase.bom)
-    // Add the dependency for the Realtime Database library
-    // When using the BoM, you don't specify versions in Firebase library dependencies
     implementation("com.google.firebase:firebase-database:21.0.0")
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
-
 }

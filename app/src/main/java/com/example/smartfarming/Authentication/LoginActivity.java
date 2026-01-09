@@ -1,4 +1,4 @@
-package com.example.smartfarming.LoginSignUp;
+package com.example.smartfarming.Authentication;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -13,9 +13,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
-import com.example.smartfarming.MainActivity;
+import com.example.smartfarming.MainDashboard.MainActivity;
 import com.example.smartfarming.R;
+import com.example.smartfarming.WarningThreshold.MyApplication;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -34,6 +36,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         auth = FirebaseAuth.getInstance();
         signInMail = findViewById(R.id.signInMail);
         signInPassword = findViewById(R.id.signInPassword);
@@ -48,9 +51,9 @@ public class LoginActivity extends AppCompatActivity {
         forgotPassword();
     }
     private void signIn(){
-        signInButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+                signInButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
                 String mail = signInMail.getText().toString();
                 String password = signInPassword.getText().toString();
                 if(mail.isEmpty() && password.isEmpty()){
@@ -58,19 +61,18 @@ public class LoginActivity extends AppCompatActivity {
                     return;
                 }
                 else if(mail.isEmpty()){
-                    Toast.makeText(LoginActivity.this, "Bạn chưa nhập Mail!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, "Bạn chưa nhập Gmail!", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 else if(password.isEmpty()){
                     Toast.makeText(LoginActivity.this, "Bạn chưa nhập mật khẩu", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                else if(!mail.endsWith("@gmail.com")){
+                else if(!mail.endsWith("@gmail.com") && !mail.endsWith("@yopmail.com")){
                     Toast.makeText(LoginActivity.this, "Bạn chưa nhập đúng định dạng Mail, hãy nhập lại!", Toast.LENGTH_LONG).show();
                     return;
                 }
                 else{
-
                     auth.signInWithEmailAndPassword(mail, password)
                             .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
                                 @Override
@@ -78,6 +80,7 @@ public class LoginActivity extends AppCompatActivity {
                                     if(task.isSuccessful()){
                                         Toast.makeText(LoginActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
                                         savePreferences(mail, password);
+                                        MyApplication.startGlobalDialog();
                                         startActivity(new Intent(LoginActivity.this, MainActivity.class));
                                         finish();
                                     }
